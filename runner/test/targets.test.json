@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "id": "fake",
+      "name": "Fake project",
+      "dir": "/data/fake-project",
+      "secretFiles": ["/run/fake/fake.env"],
+      "targets": [
+        {
+          "id": "ok",
+          "name": "ok",
+          "production": false,
+          "command": ["./deploy.sh", "ok"]
+        },
+        {
+          "id": "fail",
+          "name": "fail",
+          "production": false,
+          "command": ["./deploy.sh", "fail"]
+        },
+        {
+          "id": "slow",
+          "name": "slow",
+          "production": false,
+          "command": ["./deploy.sh", "slow"]
+        },
+        {
+          "id": "secret",
+          "name": "secret",
+          "production": false,
+          "command": ["./deploy.sh", "secret"]
+        },
+        {
+          "id": "mixed",
+          "name": "mixed",
+          "production": false,
+          "command": ["./deploy.sh", "mixed"]
+        },
+        {
+          "id": "prod-ok",
+          "name": "prod-ok",
+          "production": true,
+          "command": ["./deploy.sh", "ok"]
+        }
+      ],
+      "envFile": "/run/fake/fake.env"
+    }
+  ]
+}

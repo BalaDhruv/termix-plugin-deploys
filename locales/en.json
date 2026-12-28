@@ -1,0 +1,83 @@
+{
+  "plugin": {
+    "name": "Deploys",
+    "description": "Start your projects' own deploy scripts, watch the log live and see past deploys."
+  },
+  "tab": {
+    "title": "Deploys",
+    "deploy": "Deploy",
+    "refresh": "Refresh",
+    "empty": "No deploys yet.",
+    "loadFailed": "Could not load the deploys.",
+    "offline": "The deploy runner is not reachable. History may be out of date.",
+    "badToken": "The deploy runner refused the token. Paste the runner token again in Settings, Deploys.",
+    "notConfigured": "Set the runner address and token in Settings, Deploys.",
+    "log": "Log",
+    "stop": "Stop",
+    "dirty": "uncommitted changes",
+    "production": "production",
+    "startedBy": "by {{user}}",
+    "unknownExit": "no exit code"
+  },
+  "status": {
+    "running": "running",
+    "success": "success",
+    "failed": "failed",
+    "stopped": "stopped",
+    "interrupted": "interrupted"
+  },
+  "stop": {
+    "title": "Stop this deploy?",
+    "description": "Work already started on the server may continue.",
+    "confirm": "Stop deploy",
+    "failed": "Could not stop the deploy."
+  },
+  "start": {
+    "title": "New deploy",
+    "project": "Project",
+    "development": "Development",
+    "production": "Production",
+    "loading": "Loading projects",
+    "checking": "Checking the code",
+    "branch": "Branch",
+    "commit": "Commit",
+    "clean": "No uncommitted changes",
+    "dirty": "This folder has uncommitted changes. They will be deployed too, unless the script refuses.",
+    "submit": "Start deploy",
+    "starting": "Starting",
+    "confirmTitle": "Deploy to production?",
+    "confirmText": "{{project}} / {{target}}, branch {{branch}}, commit {{commit}}.",
+    "confirmDirty": "This includes uncommitted changes.",
+    "confirmButton": "Deploy to production",
+    "sourceChanged": "The code changed since it was shown. Check it again before you start.",
+    "busy": "A deploy is already running for this project.",
+    "failed": "Could not start the deploy.",
+    "arm": "I want to deploy to production",
+    "unknown": "The runner did not confirm the start. It may have started, so check the list before you try again."
+  },
+  "log": {
+    "title": "{{project}} / {{target}}",
+    "empty": "Waiting for output",
+    "trimmed": "Older lines are not shown here. The full log is kept on the runner.",
+    "retrying": "Could not read the log. Trying again.",
+    "gone": "The log for this deploy is no longer available."
+  },
+  "permissions": {
+    "use": {
+      "title": "Use Deploys",
+      "description": "See deploys and logs, and start or stop any listed deploy, including production."
+    }
+  },
+  "settings": {
+    "admin": {
+      "runnerUrl": {
+        "label": "Runner address",
+        "description": "Where Termix reaches the deploy runner on the private Docker network."
+      },
+      "runnerToken": {
+        "label": "Runner token",
+        "description": "The contents of runner/private/token."
+      }
+    }
+  }
+}

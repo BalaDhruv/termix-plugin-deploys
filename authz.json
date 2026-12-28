@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Termix-SSH/Termix/main/scripts/authz/authz.schema.json",
+  "seed": [],
+  "routes": {
+    "GET /plugin-api/deploys/projects": {
+      "access": "user",
+      "permission": "deploys.use",
+      "allowed": "any",
+      "note": "Needs the deploy runner, which the test server does not have"
+    },
+    "GET /plugin-api/deploys/projects/:id/source": {
+      "access": "user",
+      "permission": "deploys.use",
+      "params": {
+        "id": "fake"
+      },
+      "allowed": "any",
+      "note": "Needs the deploy runner, which the test server does not have"
+    },
+    "GET /plugin-api/deploys/deploys": {
+      "access": "user",
+      "permission": "deploys.use",
+      "note": "One shared history for everyone who may deploy"
+    },
+    "POST /plugin-api/deploys/deploys": {
+      "access": "user",
+      "permission": "deploys.use",
+      "body": {
+        "projectId": "fake",
+        "targetId": "ok",
+        "expected": {
+          "commit": "abc",
+          "dirty": false
+        }
+      },
+      "destructive": true
+    },
+    "GET /plugin-api/deploys/deploys/:id/log": {
+      "access": "user",
+      "permission": "deploys.use",
+      "params": {
+        "id": "none"
+      },
+      "allowed": "any",
+      "note": "Needs the deploy runner, which the test server does not have"
+    },
+    "POST /plugin-api/deploys/deploys/:id/stop": {
+      "access": "user",
+      "permission": "deploys.use",
+      "params": {
+        "id": "none"
+      },
+      "body": {},
+      "destructive": true
+    }
+  }
+}

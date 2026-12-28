@@ -1,0 +1,20 @@
+# Runs the runner with a harmless demo project that contacts nothing:
+#   docker compose -f compose.yml -f compose.demo.yml up -d --build
+services:
+  deploy-runner:
+    environment:
+      TARGETS_FILE: /app/test/targets.test.json
+    volumes:
+      - ./test:/app/test:ro
+      - ./test/fake.env:/run/fake/fake.env:ro
+    command:
+      - bash
+      - -c
+      - |
+        if [ ! -d /data/fake-project ]; then
+          cp -r /app/test/fake-project /data/fake-project
+          cd /data/fake-project && git init -q -b main && git add . \
+            && git -c user.name=test -c user.email=test@example.test commit -q -m first
+          cd /app
+        fi
+        exec node src/server.js

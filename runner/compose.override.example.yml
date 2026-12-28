@@ -1,0 +1,9 @@
+# Copy to compose.override.yml, which Docker Compose reads on its own.
+# Give the runner your project folders, and only the keys the scripts need.
+services:
+  deploy-runner:
+    volumes:
+      - /home/you/projects/my-app:/projects/my-app:ro
+      - /home/you/.ssh/my-app-deploy:/keys/my-app-deploy:ro
+      # Optional: your own git ignore list, so ignored files do not count as changes.
+      # - /home/you/.config/git/ignore:/root/.config/git/ignore:ro

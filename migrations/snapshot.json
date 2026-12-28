@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "tables": {
+    "deploys": {
+      "columns": {
+        "id": {
+          "type": "id",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "runId": {
+          "type": "varchar",
+          "length": 36,
+          "notNull": true
+        },
+        "projectId": {
+          "type": "varchar",
+          "length": 64,
+          "notNull": true
+        },
+        "targetId": {
+          "type": "varchar",
+          "length": 64,
+          "notNull": true
+        },
+        "production": {
+          "type": "boolean",
+          "notNull": true
+        },
+        "user": {
+          "type": "text",
+          "notNull": true
+        },
+        "branch": {
+          "type": "text",
+          "notNull": true
+        },
+        "commit": {
+          "type": "varchar",
+          "length": 64,
+          "notNull": true
+        },
+        "dirty": {
+          "type": "boolean",
+          "notNull": true
+        },
+        "status": {
+          "type": "varchar",
+          "length": 16,
+          "notNull": true
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "startedAt": {
+          "type": "varchar",
+          "length": 32,
+          "notNull": true
+        },
+        "finishedAt": {
+          "type": "varchar",
+          "length": 32
+        }
+      },
+      "indexes": [
+        {
+          "name": "idx_p_deploys_deploys_run_id",
+          "columns": [
+            "runId"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_p_deploys_deploys_started_at",
+          "columns": [
+            "startedAt"
+          ]
+        }
+      ]
+    }
+  }
+}

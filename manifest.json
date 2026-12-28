@@ -1,0 +1,72 @@
+{
+  "id": "deploys",
+  "name": "Deploys",
+  "version": "1.1.0",
+  "description": "Start your projects' own deploy scripts, watch the log live and see past deploys.",
+  "author": {
+    "name": "BalaDhruv"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/BalaDhruv/termix-plugin-deploys",
+  "docs": "https://github.com/BalaDhruv/termix-plugin-deploys/blob/main/docs/index.md",
+  "category": "Productivity",
+  "icon": "Rocket",
+  "features": [
+    "Start listed deploys, with confirmation for production",
+    "Live log and full history",
+    "Deploys keep running if Termix restarts"
+  ],
+  "env": [],
+  "engine": {
+    "termix": ">=26.11.2-0",
+    "api": "^2.9.0"
+  },
+  "capabilities": [
+    "db:own",
+    "network:outbound",
+    "network:serve",
+    "ui:surface",
+    "users:read"
+  ],
+  "sandbox": {
+    "schedules": [],
+    "events": []
+  },
+  "contributes": {
+    "tabs": [
+      {
+        "id": "deploys",
+        "titleKey": "tab.title",
+        "icon": "Rocket",
+        "openFrom": ["rail"]
+      }
+    ],
+    "permissions": [
+      {
+        "name": "use",
+        "titleKey": "permissions.use.title",
+        "descriptionKey": "permissions.use.description",
+        "defaultRoles": ["admin"]
+      }
+    ],
+    "settings": {
+      "admin": [
+        {
+          "key": "runnerUrl",
+          "type": "string",
+          "labelKey": "settings.admin.runnerUrl.label",
+          "descriptionKey": "settings.admin.runnerUrl.description",
+          "default": "http://deploy-runner:8090"
+        },
+        {
+          "key": "runnerToken",
+          "type": "secret",
+          "labelKey": "settings.admin.runnerToken.label",
+          "descriptionKey": "settings.admin.runnerToken.description"
+        }
+      ]
+    }
+  },
+  "locales": "locales",
+  "platforms": ["linux", "win32", "darwin"]
+}

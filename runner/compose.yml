@@ -1,0 +1,31 @@
+# The deploy runner. See the README next to this file before you start it.
+name: deploy-runner
+
+services:
+  deploy-runner:
+    build: .
+    image: termix-deploy-runner:local
+    container_name: deploy-runner
+    restart: unless-stopped
+    init: true
+    # No ports: only containers on this network can reach it.
+    networks:
+      - termix-deploy
+    environment:
+      TARGETS_FILE: /run/deploy/targets.json
+      RUNNER_TOKEN_FILE: /run/deploy/token
+      DATA_DIR: /data
+    volumes:
+      # Results, logs, and the Docker logins your scripts make.
+      - data:/data
+      # Full control of Docker on this machine. Never give this to Termix.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # targets.json, token and known_hosts. Git ignores this folder.
+      - ./private:/run/deploy:ro
+
+networks:
+  termix-deploy:
+    name: termix-deploy
+
+volumes:
+  data:

@@ -1,0 +1,25 @@
+{
+  "projects": [
+    {
+      "id": "my-app",
+      "name": "My app",
+      "dir": "/projects/my-app",
+      "envFile": "/run/deploy/my-app.env",
+      "secretFiles": ["/run/deploy/my-app.env"],
+      "targets": [
+        {
+          "id": "staging",
+          "name": "staging",
+          "production": false,
+          "command": ["./deploy.sh", "staging"]
+        },
+        {
+          "id": "live",
+          "name": "live",
+          "production": true,
+          "command": ["./deploy.sh", "live"]
+        }
+      ]
+    }
+  ]
+}
