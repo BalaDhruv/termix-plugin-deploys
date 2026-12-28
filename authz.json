@@ -12,7 +12,7 @@
       "access": "user",
       "permission": "deploys.use",
       "params": {
-        "id": "fake"
+        "id": "=fake"
       },
       "allowed": "any",
       "note": "Needs the deploy runner, which the test server does not have"
@@ -39,7 +39,7 @@
       "access": "user",
       "permission": "deploys.use",
       "params": {
-        "id": "none"
+        "id": "=none"
       },
       "allowed": "any",
       "note": "Needs the deploy runner, which the test server does not have"
@@ -48,7 +48,7 @@
       "access": "user",
       "permission": "deploys.use",
       "params": {
-        "id": "none"
+        "id": "=none"
       },
       "body": {},
       "destructive": true
